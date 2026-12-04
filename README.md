@@ -18,7 +18,10 @@ There is no bundler and nothing to install.
 
 ## The map
 
+![Overview](docs/overview.png)
+
 | Body | Meaning |
+| :--- | :--- |
 | :--- | :--- |
 | Core | The person: name, role, summary |
 | Orbit rings | Employers, inner = earliest, outer = current |
