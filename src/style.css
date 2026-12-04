@@ -56,7 +56,7 @@ html, body {
   gap: 16px;
   padding: 0 22px;
   height: 58px;
-  background: rgba(9, 9, 11, 0.72);
+  background: rgba(9, 9, 11, 0.96);
   backdrop-filter: blur(8px);
   z-index: 5;
 }
@@ -132,9 +132,9 @@ html, body {
   position: fixed;
   left: 0;
   top: 58px;
-  width: 330px;
-  height: 62%;
-  background: linear-gradient(to right, rgba(9, 9, 11, 0.92), rgba(9, 9, 11, 0.55) 62%, rgba(9, 9, 11, 0));
+  width: 372px;
+  height: 66%;
+  background: linear-gradient(to right, rgba(9, 9, 11, 0.97), rgba(9, 9, 11, 0.86) 58%, rgba(9, 9, 11, 0));
   pointer-events: none;
   z-index: -1;
 }
@@ -433,4 +433,12 @@ html, body {
   .chips { transition: opacity 180ms ease; }
   .bar--bottom .hint { display: none; }
   .bar--bottom { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

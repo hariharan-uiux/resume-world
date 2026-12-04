@@ -100,6 +100,11 @@ function makeLabel(text, { color = "#a1a1aa", height = 0.5, weight = 700 } = {})
 const world = new THREE.Group();
 scene.add(world);
 
+function dollyForChrome() {
+  world.position.x = window.innerWidth > 1080 ? 1.15 : 0;
+}
+dollyForChrome();
+
 const hitTargets = [];
 const bodies = [];
 const tethers = [];
@@ -519,9 +524,9 @@ function focusBody(body) {
 
 const VIEWS = {
   all: { pos: new THREE.Vector3(0, 8.8, 22), target: new THREE.Vector3(0, 1.0, 0) },
-  work: { pos: new THREE.Vector3(-4.5, 7, 18.5), target: new THREE.Vector3(0, 0.4, 0) },
-  projects: { pos: new THREE.Vector3(4.5, 10, 13), target: new THREE.Vector3(0, 4.2, 0) },
-  skills: { pos: new THREE.Vector3(0, -1.6, 14), target: new THREE.Vector3(0, -2.6, 0) },
+  work: { pos: new THREE.Vector3(-4.2, 7.4, 19.5), target: new THREE.Vector3(0.5, 0.4, 0) },
+  projects: { pos: new THREE.Vector3(3.6, 11.6, 16.2), target: new THREE.Vector3(0.8, 4.0, 0) },
+  skills: { pos: new THREE.Vector3(0, -3.2, 17.5), target: new THREE.Vector3(0.4, -2.6, 0) },
 };
 
 function openCompany(company) {
@@ -571,6 +576,17 @@ function frameScale() {
 }
 
 function openView(name) {
+  if (name === "reset") {
+    panelClose();
+    flyTo(VIEWS.all.pos.clone().multiplyScalar(frameScale()), VIEWS.all.target.clone());
+    controls.autoRotate = true;
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.classList.remove("is-on");
+      if (chip.dataset.view === "all") chip.classList.add("is-on");
+    });
+    return;
+  }
+
   if (name === "all") {
     const view = { pos: VIEWS.all.pos.clone().multiplyScalar(frameScale()), target: VIEWS.all.target.clone() };
     flyTo(view.pos, view.target);
@@ -637,7 +653,8 @@ function openView(name) {
   }
 
   document.querySelectorAll(".chip").forEach((chip) => {
-    chip.classList.toggle("is-on", chip.dataset.view === name);
+    chip.classList.remove("is-on");
+    if (chip.dataset.view === name) chip.classList.add("is-on");
   });
 }
 
@@ -730,12 +747,12 @@ window.addEventListener("keydown", (event) => {
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
-  const before = camera.position.length();
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   composer.setSize(window.innerWidth, window.innerHeight);
   const scale = frameScale();
-  camera.position.multiplyScalar((frameScaleAtLastResize ? scale / frameScaleAtLastResize : 1));
+  camera.position.multiplyScalar(frameScaleAtLastResize ? scale / frameScaleAtLastResize : 1);
   frameScaleAtLastResize = scale;
+  dollyForChrome();
   shiftForPanel();
 });
 
